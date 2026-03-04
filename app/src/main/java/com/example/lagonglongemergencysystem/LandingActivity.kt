@@ -4,112 +4,58 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
-import android.view.View
 import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 
-class LandingActivity : AppCompatActivity() {
+class LandingActivity : BaseActivity() {
 
-    private lateinit var tvStatus: TextView
-    private lateinit var btnTurnOnNow: Button
-    private lateinit var layoutAuth: LinearLayout
-    private lateinit var btnLogin: Button
-    private lateinit var btnRegister: Button
+    private val requestNotificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
+        if (isGranted) {
+            NotificationWorker.setupPeriodicWork(this)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // CHECK IF ALREADY LOGGED IN
-        val sharedPref = getSharedPreferences("UserSession", Context.MODE_PRIVATE)
-        val isLoggedIn = sharedPref.getBoolean("IS_LOGGED_IN", false)
         
-        if (isLoggedIn) {
-            val userId = sharedPref.getString("USER_ID", null)
-            val userToken = sharedPref.getString("USER_TOKEN", null)
-            
-            if (userId != null && userToken != null) {
-                val intent = Intent(this, MainActivity::class.java)
-                intent.putExtra("USER_ID", userId)
-                intent.putExtra("USER_TOKEN", userToken)
-                startActivity(intent)
-                finish()
-                return // Exit onCreate early
+        // Check if user is already logged in
+        val sharedPref = getSharedPreferences("UserSession", Context.MODE_PRIVATE)
+        if (sharedPref.getBoolean("IS_LOGGED_IN", false)) {
+            val intent = Intent(this, MainActivity::class.java).apply {
+                putExtra("USER_ID", sharedPref.getString("USER_ID", ""))
+                putExtra("USER_TOKEN", sharedPref.getString("USER_TOKEN", ""))
             }
+            startActivity(intent)
+            finish()
+            return
         }
 
         setContentView(R.layout.activity_landing)
 
-        tvStatus = findViewById(R.id.tvStatus)
-        btnTurnOnNow = findViewById(R.id.btnTurnOnNow)
-        layoutAuth = findViewById(R.id.layoutAuth)
-        btnLogin = findViewById(R.id.btnLogin)
-        btnRegister = findViewById(R.id.btnRegister)
-
-        // Run the permission check immediately
-        checkPermissions()
-
-        btnTurnOnNow.setOnClickListener {
-            // Request permission standard way
-            locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+        findViewById<Button>(R.id.btnGetStarted).setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
         }
 
-        btnLogin.setOnClickListener {
+        findViewById<TextView>(R.id.btnLogin).setOnClickListener {
             startActivity(Intent(this, LoginActivity::class.java))
         }
 
-        btnRegister.setOnClickListener {
-            startActivity(Intent(this, RegisterActivity::class.java))
-        }
+        checkNotificationPermission()
     }
 
-    private fun checkPermissions() {
-        val fineLocation = ContextCompat.checkSelfPermission(
-            this,
-            Manifest.permission.ACCESS_FINE_LOCATION
-        )
-
-        if (fineLocation == PackageManager.PERMISSION_GRANTED) {
-            updateUI(true)
-        } else {
-            updateUI(false)
-        }
-    }
-
-    private fun updateUI(isReady: Boolean) {
-        if (isReady) {
-            layoutAuth.visibility = View.VISIBLE
-            btnTurnOnNow.visibility = View.GONE
-            tvStatus.text = "Location access granted.\nProceed below."
-        } else {
-            layoutAuth.visibility = View.GONE
-            btnTurnOnNow.visibility = View.VISIBLE
-            tvStatus.text = "Location access required for\nemergency services."
-        }
-    }
-
-    private val locationPermissionLauncher =
-        registerForActivityResult(
-            ActivityResultContracts.RequestPermission()
-        ) { isGranted ->
-            if (isGranted) {
-                updateUI(true)
+    private fun checkNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                requestNotificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
             } else {
-                Toast.makeText(
-                    this,
-                    "Permission denied. Location is required.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                NotificationWorker.setupPeriodicWork(this)
             }
+        } else {
+            NotificationWorker.setupPeriodicWork(this)
         }
-
-    override fun onResume() {
-        super.onResume()
-        checkPermissions()
     }
 }

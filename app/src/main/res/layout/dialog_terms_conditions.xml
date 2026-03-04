@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="28dp"
+    app:cardElevation="0dp"
+    app:cardBackgroundColor="@color/white"
+    android:layout_margin="16dp">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="28dp"
+            android:background="@color/white">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Terms and Conditions"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:layout_marginBottom="24dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1. Data Privacy Agreement"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:layout_marginBottom="10dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="In compliance with the Data Privacy Act of 2012 (Republic Act No. 10173) of the Philippines, the Lagonglong Municipality is committed to protecting your personal information. By using this portal, you consent to the collection, processing, and storage of your personal data for the purpose of community service delivery and incident management."
+                android:textColor="@color/text_grey"
+                android:textSize="14sp"
+                android:layout_marginBottom="20dp"
+                android:lineSpacingExtra="4dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="2. User Responsibilities"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:layout_marginBottom="10dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Users are responsible for maintaining the confidentiality of their accounts. You agree to provide accurate, current, and complete information during the registration process and to update such information to keep it accurate."
+                android:textColor="@color/text_grey"
+                android:textSize="14sp"
+                android:layout_marginBottom="20dp"
+                android:lineSpacingExtra="4dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="3. Incident Reporting Guidelines"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:layout_marginBottom="10dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Reporting false incidents or providing misleading information is strictly prohibited and may result in account suspension or legal action. The portal should be used responsibly for legitimate emergency and community concerns."
+                android:textColor="@color/text_grey"
+                android:textSize="14sp"
+                android:layout_marginBottom="24dp"
+                android:lineSpacingExtra="4dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="4. Registration Approval"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:layout_marginBottom="10dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="All registrations are subject to verification and approval by the Lagonglong Municipality. Approval may take time and can require a few days depending on the volume of applications and verification process. Users will be notified once their registration has been reviewed and approved."
+                android:textColor="@color/text_grey"
+                android:textSize="14sp"
+                android:layout_marginBottom="24dp"
+                android:lineSpacingExtra="4dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="24dp">
+
+                <CheckBox
+                    android:id="@+id/cb_agree"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:buttonTint="@color/primary_blue"
+                    android:background="@null"
+                    android:padding="0dp"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="I have read and agree to the Terms and Conditions and Privacy Policy."
+                    android:textSize="13sp"
+                    android:textColor="@color/text_grey"
+                    android:layout_marginStart="12dp"/>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_accept"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Accept &amp; Register"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:backgroundTint="@color/primary_blue"
+                app:backgroundTint="@null"
+                android:textColor="@color/white"
+                app:cornerRadius="14dp"
+                android:enabled="false"
+                app:elevation="2dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_decline"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Decline"
+                android:textAllCaps="false"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:layout_marginTop="12dp"
+                app:cornerRadius="14dp"
+                android:backgroundTint="#F1F5F9"
+                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"/>
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.cardview.widget.CardView>

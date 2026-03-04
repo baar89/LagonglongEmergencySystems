@@ -1,3 +1,66 @@
 <resources>
-    <string name="app_name">LagonglongEmergencySystem</string>
+    <string name="app_name">iReport</string>
+    <string name="portal_name">iReport</string>
+    <string name="welcome_title">Welcome to\nLagonglong iReport</string>
+    <string name="welcome_desc">The official platform for residents to stay informed, report incidents, and access emergency services.</string>
+    <string name="location_required_desc">Location access is required to provide emergency services and accurate incident reporting.</string>
+    <string name="get_started">Get Started</string>
+    <string name="enable_location">Enable Location</string>
+    <string name="already_have_account">Already have an account? </string>
+    <string name="log_in">Log In</string>
+    <string name="copyright_text">© 2026 Barangay Lagonglong iReport.\nAll rights reserved.</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="terms_of_service">Terms of Service</string>
+    <string name="help_center">Help Center</string>
+
+    <!-- Login Page Strings -->
+    <string name="login_header_title">Building a safer Lagonglong together</string>
+    <string name="login_header_desc">Report incidents, receive community updates, and access essential barangay services all in one place.</string>
+    <string name="benefit_1">Fast response times</string>
+    <string name="benefit_2">Verified citizen profiles</string>
+    <string name="benefit_3">Secure data handling</string>
+    <string name="resident_login">Resident Login</string>
+    <string name="welcome_back">Welcome back! Please enter your details to access your portal.</string>
+    <string name="label_phone_email">Registered Phone Number or Email</string>
+    <string name="hint_phone_email">Enter your phone or email</string>
+    <string name="label_password">Password</string>
+    <string name="hint_password">Enter your password</string>
+    <string name="remember_me">Remember me</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="sign_in">Sign In</string>
+    <string name="dont_have_account">Don\'t have an account?</string>
+    <string name="register_now">Register now</string>
+
+    <!-- Registration Step 1 Strings -->
+    <string name="resident_registration">Resident Registration</string>
+    <string name="registration_step1_desc">Step 1: Fill in your personal information and contact details.</string>
+    <string name="step_1_of_2">Step 1 of 2</string>
+    <string name="percent_0">0% Completed</string>
+    <string name="personal_info">Personal Information</string>
+    <string name="contact_details">Contact Details</string>
+    <string name="address_details">Address Details</string>
+    <string name="first_name">First Name</string>
+    <string name="last_name">Last Name</string>
+    <string name="gender">Gender</string>
+    <string name="birthdate">Birthdate</string>
+    <string name="contact_number">Contact Number</string>
+    <string name="email_address">Email Address</string>
+    <string name="region">Region</string>
+    <string name="province">Province</string>
+    <string name="city_municipality">City / Municipality</string>
+    <string name="barangay">Barangay</string>
+    <string name="postal_code">Postal Code</string>
+    <string name="house_no">House / Lot / Block No.</string>
+    <string name="street_name">Street Name</string>
+    <string name="hint_first_name">e.g. Juan</string>
+    <string name="hint_last_name">e.g. Dela Cruz</string>
+    <string name="hint_birthdate">Select Date</string>
+    <string name="hint_contact_number">912 345 6789</string>
+    <string name="hint_email">juan.delacruz@example.com</string>
+    <string name="hint_postal_code">9006</string>
+    <string name="hint_house_no">Bldg 4, Room 201</string>
+    <string name="hint_street_name">e.g. Rizal Avenue</string>
+    <string name="cancel">Cancel</string>
+    <string name="next_step">Next: Document Upload</string>
+    <string name="select_gender">Select Gender</string>
 </resources>

@@ -4,8 +4,8 @@ import java.util.concurrent.TimeUnit;
 import okhttp3.OkHttpClient;
 
 public class ApiClient {
-    // UPDATED: Use your real Wi-Fi IP for physical device testing
-    public static final String BASE_URL = "http://192.168.1.10:8090/";
+    // Single point of change for the API URL
+    public static final String BASE_URL = BuildConfig.BASE_URL;
 
     private static OkHttpClient client;
 
